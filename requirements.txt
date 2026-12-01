@@ -1,37 +1,37 @@
 # MM·H3 工作台后端依赖
-fastapi>=0.162.7
+fastapi>=0.165.0
 uvicorn[standard]>=0.54.0
-pydantic>=2.14.3
-python-multipart>=0.0.33
+pydantic>=2.14.4
+python-multipart>=0.0.34
 jinja2>=3.1.0
 pillow>=9.0.0
 cryptography>=50.0.2  # 代码完整性自检（R10，Ed25519 验签/签名）
 cryptography>=50.0.2  # 代码完整性自检（R10，Ed25519 验签/签名）
 # ── 推理依赖（真实推理需要；已验证组合：diffusers 0.39.0 + transformers 5.x）──
 diffusers==0.43.0
-transformers>=5.23.0,<6
+transformers>=5.24.1,<6
 
 # ── Comfy 内核进程内推理（B 方案，脱离外部 ComfyUI）────────
 # av 供 comfy 的 video_types 导入 + 视频参考帧读取；imageio-ffmpeg 提供 ffmpeg 用于 mp4 合成
 av>=19.0.2
-imageio-ffmpeg>=0.8.1
+imageio-ffmpeg>=0.8.2
 soundfile>=0.12.0
 # comfy_kernel 内置引擎（进程内 PromptExecutor）所需运行时依赖
 einops>=0.7.0
 aiohttp>=3.14.5
 psutil>=5.9.0
 alembic>=1.20.1
-SQLAlchemy>=2.1.8
+SQLAlchemy>=2.1.9
 blake3>=1.0.11
 simpleeval>=1.0.8
 yarl>=1.25.1
 torchsde>=0.2.6
 scipy>=1.18.1
 sentencepiece>=0.2.3
-comfy-kitchen==0.2.41
-comfy-aimdo==0.6.0
+comfy-kitchen==0.2.42
+comfy-aimdo==0.6.1
 PyOpenGL>=3.1.8
-kornia>=0.9.1
+kornia>=0.9.2
 pydantic-settings~=2.16
 spandrel>=0.3.0
 

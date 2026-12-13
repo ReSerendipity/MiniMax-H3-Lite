@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Build-pre gate — verify compose bind-mount sources (R6/Q2, T6②)
         # 纯静态、无需权重：构建前确认 docker-compose.yml 的 5 个 bind-mount 源
@@ -58,7 +58,7 @@ jobs:
         run: python3 scripts/check_compose_mounts.py
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
       - name: Read app version from package.json
         id: appver
@@ -70,7 +70,7 @@ jobs:
         run: echo "version=$(python3 -c 'import json;print(json.load(open("package.json"))["version"])')" >> "$GITHUB_OUTPUT"
 
       - name: Build image (local only; not pushed)
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           push: false
@@ -96,7 +96,7 @@ jobs:
           rm -f rootfs.tar
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'rootfs'
           scan-ref: 'merged-rootfs'
@@ -123,7 +123,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security tab
         if: always()
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         with:
           sarif_file: 'trivy-results.sarif'
           category: trivy-image-scan

@@ -35,7 +35,7 @@ jobs:
     # 阻断判定由 scripts/sast_gate.py 按 .ci/semgrep_baseline.json 棘轮执行：
     # ERROR 数高于基线（当前基线=1，即 shots.py 白名单校验的已确认可接受项）→ CI 变红。
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Semgrep Scan (JSON report)
         run: |
@@ -52,7 +52,7 @@ jobs:
 
       - name: Upload SARIF results
         if: always()
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
         # 【F-5 2026-09-24】去掉 continue-on-error: true。它原先把「扫描结果根本没进
         # code scanning」这一类失败咽掉，仍呈现全绿。
         # 【订正】我当初写的是"当前该步在 main 实测 success（run 35989187748 / step 6），

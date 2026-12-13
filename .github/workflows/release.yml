@@ -59,7 +59,7 @@ jobs:
       dry_run: ${{ steps.prep.outputs.dry_run }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # tag 定位与"tag 是否指向本次 HEAD"判定都要历史
           fetch-depth: 0
@@ -199,7 +199,7 @@ jobs:
           python3 -c "import json;d=json.load(open('dist/sbom-python.cdx.json',encoding='utf-8'));print('python SBOM components:',len(d.get('components',[])))"
           python3 -c "import json;d=json.load(open('dist/sbom-npm.cdx.json',encoding='utf-8'));print('npm SBOM components:',len(d.get('components',[])))"
       - name: 上传到 staging（workflow artifact；dispatch 与 push 都留一份）
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-assets-${{ steps.prep.outputs.tag }}${{ steps.prep.outputs.dry_run == 'true' && '-DRYRUN' || '' }}
           path: dist/
@@ -232,12 +232,12 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
       - name: 取回产物
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-assets-${{ needs.build-assets.outputs.tag }}
           path: dist/

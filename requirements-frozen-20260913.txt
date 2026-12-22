@@ -118,7 +118,7 @@ torchsde==0.2.6
 torchvision @ https://download.pytorch.org/whl/cu130/torchvision-0.24.1%2Bcu130-cp312-cp312-win_amd64.whl#sha256=d31ceaded0d9b737471fa680ccd9e1acb6d5f0f70f03ef3a8d786a99c79da7cf
 tqdm==4.70.1
 trampoline==0.1.2
-transformers==5.23.0
+transformers==5.25.0
 typer==0.29.1
 typing-inspection==0.4.5
 typing_extensions==4.16.0

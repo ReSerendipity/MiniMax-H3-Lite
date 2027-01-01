@@ -188,8 +188,11 @@ jobs:
           set -euo pipefail
           # Python 侧复用既有工具链 pip-audit（requirements.txt 已含，零新工具）：
           # --no-deps 只审计锁内 pin（锁已是全量闭包），CycloneDX 产物即组件清单。
+          # 依赖豁免 #144：pillow 13.0.0 / CVE-2026-137940 无修复版本，复审截止 2027-03-31；
+          # 仅忽略该 CVE，其余公告仍一律拦截。
           pip install pip-audit
           pip-audit -r requirements-lock.txt --no-deps --format cyclonedx-json \
+            --ignore-vuln CVE-2026-137940 \
             -o dist/sbom-python.cdx.json
           # npm 侧用内置 npm sbom（npm>=9.6，runner Node22 自带）；先 npm ci 让依赖树
           # 与 package-lock 一致（跳过脚本/审计加速），否则树校验口径不清。

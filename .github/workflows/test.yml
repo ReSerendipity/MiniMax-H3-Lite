@@ -246,10 +246,12 @@ jobs:
       - name: Python security audit
         # 报告生成与门禁判定分离：pip-audit 自身非零退出不在此处阻断（报告损坏时
         # 由 security_gate.py 判失败），告警判定统一交给棘轮门禁。
+        # 依赖豁免 #144：pillow 13.0.0 / CVE-2026-137940 无修复版本，复审截止 2027-03-31；
+        # 仅忽略该 CVE，其余公告仍由棘轮门禁拦截。
         run: |
           set -euo pipefail
           pip install pip-audit
-          pip-audit --format json > pip-audit-report.json || true
+          pip-audit --format json --ignore-vuln CVE-2026-137940 > pip-audit-report.json || true
           cat pip-audit-report.json
 
       - name: NPM security audit

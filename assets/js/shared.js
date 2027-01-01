@@ -72,6 +72,21 @@ function dimsForResolution(preset,aspect){
   var rd=function(v){v=Math.max(Math.floor(v),m);v=Math.ceil(v/m)*m;return Math.min(v,cap);};
   return [rd(w),rd(h)];
 }
+/* 安全渲染分辨率读数（#resPx）：比例/档位可能来自 DOM dataset/textContent，
+   一律走 textContent/createElement，不拼接 innerHTML（防 js/xss-through-dom）。 */
+function renderResPx(el,aspect,preset,d){
+  if(!el)return;
+  if(!d)d=dimsForResolution(preset,aspect);
+  el.textContent='';
+  el.appendChild(document.createTextNode(aspect+' → '));
+  var b=document.createElement('b');
+  b.textContent=d[0]+'×'+d[1];
+  el.appendChild(b);
+  el.appendChild(document.createTextNode(' '));
+  var em=document.createElement('em');
+  em.textContent=preset+'MP';
+  el.appendChild(em);
+}
 
 /* ============ 展示壳 / 主题（首访引导 + 持久化） ============ */
 var SHELL_META={theater:{label:'剧场',sw:'#b3261e',desc:'红幕揭晓 · 剧场红'},pj:{label:'放映机',sw:'#15726c',desc:'青橙银幕 · 放映机'}};
@@ -303,7 +318,13 @@ function selectShot(seg){
   var slateShot=$('slateShot');if(slateShot)slateShot.textContent='SHOT '+s;
   var tvSrc=$('tvSrc');if(tvSrc)tvSrc.textContent='SRC · SHOT '+s;
   var slateTc=$('slateTc');if(slateTc)slateTc.textContent='00:00:'+('0'+(dur-1)).slice(-2)+'.00';
-  var pbShot=$('pbShot');if(pbShot)pbShot.innerHTML=name+'<small>SHOT '+s+' · 0:'+d+'</small>';
+  var pbShot=$('pbShot');
+  if(pbShot){
+    pbShot.textContent=name||'';
+    var pbShotMeta=document.createElement('small');
+    pbShotMeta.textContent='SHOT '+s+' · 0:'+d;
+    pbShot.appendChild(pbShotMeta);
+  }
   var pbTime=$('pbTime');if(pbTime)pbTime.textContent='00:00.0 / 00:'+d;
   promptInput.value=seg.dataset.prompt;
   updateCount();
@@ -367,7 +388,7 @@ function readbackParams(seg){
     var rp=params.resolution||H3_RES_DEFAULT;
     if(rp==='768P'||rp==='2K')rp=H3_RES_DEFAULT;
     var d=dimsForResolution(rp,params.aspect||'16:9');
-    resPx.innerHTML=(params.aspect||'16:9')+' → <b>'+d[0]+'×'+d[1]+'</b> <em>'+rp+'MP</em>';
+    renderResPx(resPx,params.aspect||'16:9',rp,d);
   }
 }
 
@@ -938,7 +959,7 @@ document.addEventListener('click',function(e){
       var pres=H3_RES_DEFAULT;
       document.querySelectorAll('.p-row').forEach(function(rr){var kk=rr.querySelector('.k');if(kk&&kk.textContent.trim()==='分辨率'){var so=rr.querySelector('.seg.on');if(so&&so.dataset.value)pres=so.dataset.value;}});
       var d=dimsForResolution(pres,ratio);
-      resPx.innerHTML=ratio+' → <b>'+d[0]+'×'+d[1]+'</b> <em>'+pres+'MP</em>';
+      renderResPx(resPx,ratio,pres,d);
     }
   }
   if(k&&k.textContent==='分辨率'&&resPx){
@@ -946,7 +967,7 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('.p-row').forEach(function(rr){var kk=rr.querySelector('.k');if(kk&&kk.textContent.trim()==='画面比例')aspEl=rr.querySelector('.seg.on');});
     var asp=aspEl?aspEl.dataset.value:'16:9';
     var d=dimsForResolution(t.dataset.value,asp);
-    resPx.innerHTML=asp+' → <b>'+d[0]+'×'+d[1]+'</b> <em>'+t.dataset.value+'MP</em>';
+    renderResPx(resPx,asp,t.dataset.value,d);
   }
   if(k&&k.textContent==='帧模式'&&PAGE.id==='i2v'){
     renderFrameSlots();
@@ -1073,7 +1094,7 @@ function syncResPx(){
   if(!px)return;
   var asp=currentAspect(),pres=currentResPreset();
   var d=dimsForResolution(pres,asp);
-  px.innerHTML=asp+' → <b>'+d[0]+'×'+d[1]+'</b> <em>'+pres+'MP</em>';
+  renderResPx(px,asp,pres,d);
 }
 window.__mmSyncResPx=syncResPx;
 

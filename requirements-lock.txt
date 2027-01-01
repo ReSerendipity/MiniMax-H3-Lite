@@ -75,7 +75,7 @@ shellingham==1.5.4
 sortedcontainers==2.4.0
 soundfile==0.14.0
 starlette==1.10.0
-tokenizers==0.23.3
+tokenizers==1.0.1
 tomli==2.5.0
 tomli-w==1.2.0
 tomlkit==0.15.3

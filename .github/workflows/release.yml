@@ -202,7 +202,7 @@ jobs:
           python3 -c "import json;d=json.load(open('dist/sbom-python.cdx.json',encoding='utf-8'));print('python SBOM components:',len(d.get('components',[])))"
           python3 -c "import json;d=json.load(open('dist/sbom-npm.cdx.json',encoding='utf-8'));print('npm SBOM components:',len(d.get('components',[])))"
       - name: 上传到 staging（workflow artifact；dispatch 与 push 都留一份）
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-assets-${{ steps.prep.outputs.tag }}${{ steps.prep.outputs.dry_run == 'true' && '-DRYRUN' || '' }}
           path: dist/

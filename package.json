@@ -9,7 +9,7 @@
     "test:e2e": "cd tests && npx playwright test --config frontend/playwright.config.js"
   },
   "devDependencies": {
-    "eslint": "^10.15.0",
-    "jsdom": "^31.0.1"
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0"
   }
 }

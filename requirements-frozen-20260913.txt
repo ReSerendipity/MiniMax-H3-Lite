@@ -85,7 +85,7 @@ pydantic-settings==2.16.3
 pydantic_core==2.49.0
 pyflakes==4.1.0
 Pygments==2.21.0
-PyOpenGL==3.1.10
+PyOpenGL==4.0.0
 pyparsing==3.3.3
 pytest==9.2.0
 pytest-benchmark==5.3.1

@@ -30,7 +30,7 @@ scipy>=1.18.1
 sentencepiece>=0.2.3
 comfy-kitchen==0.2.41
 comfy-aimdo==0.6.0
-PyOpenGL>=3.1.8
+PyOpenGL>=4.0.0
 kornia>=0.9.1
 pydantic-settings~=2.16
 spandrel>=0.3.0
